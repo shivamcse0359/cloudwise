@@ -1,0 +1,12 @@
+digraph CloudWise {
+graph [dpi=180,pad=.4,bgcolor="#f5faf7"]
+node [shape=box,style="rounded,filled",fillcolor="#d9efe4",fontname="Helvetica",margin=.25]
+edge [fontname="Helvetica",color="#286a56"]
+browser [label="Browser | CloudWise dashboard\nWorkload editor, charts, print to PDF"]
+ui [label="Vercel static hosting\nHTML, CSS, JavaScript"]
+api [label="Vercel Node functions\nEstimate, health, session, scenarios"]
+db [shape=cylinder,label="Neon Free\nPostgres scenarios"]
+browser -> ui [label=" HTTPS",dir=both]
+browser -> api [label=" JSON + session cookie",dir=both]
+api -> db [label=" Parameterized SQL over HTTPS",dir=both]
+}

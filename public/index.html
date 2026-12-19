@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152b2a"><meta name="description" content="CloudWise — compare cloud service models, estimate costs and simulate elasticity.">
+  <title>CloudWise — Cloud planning workspace</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="brand"><span class="logo"><svg viewBox="0 0 32 32" fill="none"><path d="M6 19.5a5 5 0 0 1 5-5 7 7 0 0 1 13.5 1.5A4.5 4.5 0 0 1 24 25H10a5 5 0 0 1-4-5.5Z" stroke="currentColor" stroke-width="2.2"/><path d="m12 20 3 3 6-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>Cloud<span>Wise</span><small>PLANNING WORKSPACE</small></div></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-view="planner"><span class="ico" data-icon="grid"></span> Overview <span class="nav-dot"></span></button>
+      <button class="nav" data-view="saved"><span class="ico" data-icon="folder"></span> Saved scenarios</button>
+      <button class="nav" data-view="compare"><span class="ico" data-icon="compare"></span> Compare scenarios</button>
+      <div class="nav-caption">REFERENCE</div>
+      <button class="nav" data-view="rules"><span class="ico" data-icon="book"></span> How we decide</button>
+      <button class="nav" data-view="rates"><span class="ico" data-icon="rate"></span> Rate card</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="side-note"><span class="side-status"></span><strong>Simulation mode</strong><p>Fictional ABES Cloud prices. No actual resources are purchased.</p></div>
+      <button class="account" id="account"><span class="avatar">CW</span><span><strong id="accountName">Guest workspace</strong><small id="accountDetail">Sign in to save scenarios</small></span><span class="ico" data-icon="chevron"></span></button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><div class="bread"><button id="mobileMenu" class="icon-button mobile-only" aria-label="Open menu"><span class="ico" data-icon="menu"></span></button><span>Workspace</span><span class="bread-slash">/</span><strong id="breadcrumb">Overview</strong></div><div class="top-right"><span class="status"><i></i> ABES rate card 2026</span><button class="small-btn" id="topLogin"><span class="ico" data-icon="user"></span> Sign in</button></div></header>
+    <main class="content">
+      <section id="planner" class="view">
+        <div class="pagehead"><div><div class="eyebrow"><span></span> CLOUD ECONOMICS & ELASTICITY</div><h1>Plan your cloud spend.</h1><p>Find the right cloud model before you commit to infrastructure.</p></div><div class="head-actions"><button class="btn ghost" id="resetBtn"><span class="ico" data-icon="refresh"></span> Reset</button><button class="btn" id="saveBtn"><span class="ico" data-icon="save"></span> Save scenario</button></div></div>
+        <div class="layout">
+          <div class="form-card card">
+            <div class="card-head"><div><h2>Workload settings</h2><p>Define your application requirements.</p></div><span class="step-icon"><span class="ico" data-icon="sliders"></span></span></div>
+            <form id="workloadForm">
+              <label for="name">Scenario name</label><input id="name" value="College ERP" maxlength="100" required>
+              <label for="template">Traffic pattern</label><select id="template"><option value="erp">College ERP</option><option value="food">Food delivery</option><option value="shop">Online store</option><option value="flat">Steady workload</option><option value="custom">Custom · 24 hours</option></select>
+              <div class="traffic-preview"><canvas id="miniChart" aria-label="24-hour traffic preview"></canvas><div><span>00:00</span><strong id="trafficPeak"></strong><span>23:00</span></div></div>
+              <button class="text-button" type="button" id="editTraffic"><span class="ico" data-icon="edit"></span> Edit hourly traffic</button>
+              <div class="field-grid"><div><label for="users">Monthly users</label><input id="users" type="number" min="0" max="1000000" required value="120"></div><div><label for="storageGB">Storage (GB)</label><input id="storageGB" type="number" min="0" max="1000000" step="any" required value="50"></div></div>
+              <div class="field-grid"><div><label for="transferGB">Data-out (GB)</label><input id="transferGB" type="number" min="0" max="1000000" step="any" required value="100"></div><div><label for="vmSize">IaaS VM size</label><select id="vmSize"><option value="small">Small · 2 vCPU</option><option value="medium">Medium · 4 vCPU</option><option value="large">Large · 8 vCPU</option></select></div></div>
+              <div class="section-line"><strong>Application preferences</strong></div>
+              <label class="switch-row"><span><strong>OS-level control</strong><small>Manage the virtual machine OS</small></span><input id="osControl" type="checkbox"><span class="switch"></span></label>
+              <label class="switch-row"><span><strong>Data stays on campus</strong><small>Private data requirements</small></span><input id="campusData" type="checkbox"><span class="switch"></span></label>
+              <label class="switch-row"><span><strong>Ready-made software</strong><small>Subscription instead of custom app</small></span><input id="readyMade" type="checkbox"><span class="switch"></span></label>
+              <label class="switch-row"><span><strong>Public-facing workloads</strong><small>Separate public application tier</small></span><input id="publicFacing" type="checkbox" checked><span class="switch"></span></label>
+              <label class="switch-row"><span><strong>Shared institution requirements</strong><small>Community infrastructure</small></span><input id="sharedInstitutions" type="checkbox"><span class="switch"></span></label>
+              <div id="formError" class="form-error" role="alert" hidden></div>
+              <button type="submit" class="btn primary full" id="analyzeBtn"><span class="ico" data-icon="spark"></span> Analyze workload <span class="ico end" data-icon="arrow"></span></button>
+              <p class="footnote">All estimates use a 30-day month.</p>
+            </form>
+          </div>
+          <div class="results" id="results" aria-live="polite">
+            <div class="results-head"><div><h2 id="resultHeading">Workload analysis</h2><p id="resultSubtitle">Monthly projections based on your inputs</p></div><div class="result-actions"><span class="pill" id="resultState"><i></i> Calculated</span><button class="small-btn" id="reportBtn"><span class="ico" data-icon="download"></span> PDF report</button></div></div>
+            <div class="metrics">
+              <article class="metric card selected"><div class="metric-top"><span class="metric-icon mint"><span class="ico" data-icon="cloud"></span></span> RECOMMENDED SERVICE</div><strong id="service">—</strong><p id="serviceReason"></p></article>
+              <article class="metric card"><div class="metric-top"><span class="metric-icon blue"><span class="ico" data-icon="globe"></span></span> DEPLOYMENT MODEL</div><strong id="deployment">—</strong><p id="deploymentReason"></p></article>
+              <article class="metric card"><div class="metric-top"><span class="metric-icon orange"><span class="ico" data-icon="wallet"></span></span> LOWEST MONTHLY COST</div><strong id="lowest">—</strong><p id="lowestLabel"></p></article>
+            </div>
+            <article class="card cost"><div class="card-head"><div><h2>Monthly cost comparison</h2><p>Compute, storage and outbound transfer across five options</p></div><span class="unit">INR / MONTH</span></div><div id="costBars" class="cost-bars"></div><div class="legend"><span><i class="swatch compute"></i> Compute / subscription</span><span><i class="swatch storage"></i> Storage</span><span><i class="swatch transfer"></i> Transfer</span></div><details class="detail"><summary>View detailed cost breakdown</summary><div class="table-wrap" id="costTable"></div></details></article>
+            <article class="card elasticity"><div class="card-head"><div><h2>24-hour elasticity simulator</h2><p id="simSubtitle">Peak provisioning vs elastic capacity</p></div><select id="simMode" class="compact-select" aria-label="Simulation type"><option value="iaas">IaaS</option><option value="paas">PaaS</option></select></div>
+              <div class="mini-metrics"><div><span>Peak instances</span><strong id="peak">—</strong></div><div><span>Over-provisioning waste</span><strong id="waste">—</strong></div><div><span>Monthly savings</span><strong id="savings" class="good">—</strong></div><div><span>Target breach hours</span><strong id="breaches" class="warn">—</strong></div></div>
+              <div class="chart-wrap"><canvas id="scalingChart" aria-label="Hourly required, active and peak fixed instances"></canvas><div id="scalingTooltip" class="chart-tooltip" hidden></div></div>
+              <div class="legend"><span><i class="swatch" style="background:#526575"></i> Fixed peak</span><span><i class="swatch" style="background:#219776"></i> Needed</span><span><i class="swatch" style="background:#e29d50"></i> Active after delay</span></div>
+              <div id="breachNotice" class="notice"></div><details class="detail"><summary>View all 24 hours</summary><div class="table-wrap" id="hoursTable"></div></details>
+            </article>
+            <div class="bonus-grid">
+              <article class="card"><div class="card-head"><div><h2>Optimized mixed plan</h2><p>Reserved base + on-demand peaks</p></div><span class="mini-tag">BONUS</span></div><div id="mixedPlan"></div></article>
+              <article class="card"><div class="card-head"><div><h2>Break-even analysis</h2><p>Cumulative cloud vs. on-premises</p></div><span class="mini-tag">BONUS</span></div><div id="breakEvenText"></div><canvas id="breakChart" aria-label="Cumulative cloud and on-premises cost over 60 months"></canvas><div class="legend"><span><i class="swatch" style="background:#219776"></i> On-demand</span><span><i class="swatch" style="background:#526575"></i> On-premise</span></div></article>
+            </div>
+            <details class="assumptions card"><summary>Calculation assumptions</summary><ul id="assumptions"></ul></details>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="saved" hidden><div class="pagehead"><div><h1>Saved scenarios</h1><p>Access and share your workloads across sessions.</p></div><button class="btn" data-go="planner"><span class="ico" data-icon="plus"></span> New analysis</button></div><div class="card" id="savedContent"><p>Loading…</p></div></section>
+      <section class="view" id="compare" hidden><div class="pagehead"><div><h1>Compare scenarios</h1><p>See how two workload configurations differ in cost and performance.</p></div></div><div class="card"><div class="compare-controls"><div><label for="compareA">Scenario A</label><select id="compareA"><option>Select a saved scenario</option></select></div><div><label for="compareB">Scenario B</label><select id="compareB"><option>Select a saved scenario</option></select></div><button class="btn" id="runCompare">Compare</button></div><div id="compareContent" class="empty"><span class="ico" data-icon="compare"></span><h3>Select two scenarios</h3><p>Save at least two configurations to compare their monthly estimates.</p></div></div></section>
+      <section class="view" id="rules" hidden><div class="pagehead"><div><h1>How we decide</h1><p>Transparent, deterministic rules. No black-box recommendations.</p></div></div><div id="rulesContent"></div></section>
+      <section class="view" id="rates" hidden><div class="pagehead"><div><h1>ABES Cloud rate card</h1><p>Fictional prices from Problem 2 · Fundamental Cloud Computing (25VA302).</p></div></div><div class="card" id="rateContent"></div></section>
+      <footer><span>CloudWise · Cloud Computing CIA Assessment</span><span>Built for ABES Engineering College · Problem 2</span></footer>
+    </main>
+  </div>
+  <dialog id="trafficDialog"><div class="dialog-head"><div><h2>Hourly traffic</h2><p>Requests per second, one value per hour.</p></div><button type="button" class="icon-button close" data-close="trafficDialog" aria-label="Close">×</button></div><form id="trafficForm"><div id="trafficFields" class="traffic-fields"></div><div class="dialog-actions"><button type="button" class="btn ghost" data-close="trafficDialog">Cancel</button><button class="btn" type="submit">Apply traffic</button></div></form></dialog>
+  <dialog id="loginDialog"><div class="dialog-head"><div><h2>Sign in to CloudWise</h2><p>Save, compare and manage your cloud scenarios.</p></div><button class="icon-button close" type="button" data-close="loginDialog" aria-label="Close">×</button></div><form id="loginForm"><label for="email">Evaluator email</label><input id="email" type="email" placeholder="evaluator@example.com" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><p id="loginError" class="form-error" hidden></p><button class="btn full" type="submit">Sign in</button></form></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
