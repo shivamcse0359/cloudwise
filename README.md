@@ -26,8 +26,8 @@ Replace template with traffic (24 nonnegative hourly req/s). Optional name, read
 GET /health returns roll_no, problem and commit. POST /api/session with email and password signs in, GET checks state and DELETE logs out. GET /api/scenarios lists saved workloads, POST accepts the same workload as estimate. GET /api/scenarios?id=UUID reads a shared record. DELETE with id removes it. Management requires login. Share /scenario/UUID. PDF report uses Print > Save as PDF.
 
 ## Important links
-- [Live application](https://cloudwise-abes-1086-skshivam6863-5650.vercel.app)
-- [Health endpoint](https://cloudwise-abes-1086-skshivam6863-5650.vercel.app/health)
+- [Live application](https://cloudwise-abes-1086.vercel.app)
+- [Health endpoint](https://cloudwise-abes-1086.vercel.app/health)
 - [Public repository](https://github.com/shivamcse0359/cloudwise)
 - Evaluator login: provided privately in the submission form.
 - Demo recording: to be recorded by the student before submission.
